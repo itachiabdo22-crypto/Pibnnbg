@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130c24">
+<title>INAS — The Enchanted Universe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#10091e;
+  --panel:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.14);
+  --pink:#ffacd9;
+  --purple:#c6a1ff;
+  --white:#fff8ff;
+  --muted:#c9b9d5;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+button:focus-visible {
+  outline:2px solid var(--pink);
+  outline-offset:4px;
+}
+
+.background-glow {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 15%,#642e7c55,transparent 35%),
+    radial-gradient(circle at 85% 75%,#a32d7650,transparent 35%),
+    linear-gradient(145deg,#10091e,#21112f 55%,#10091e);
+}
+
+#stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:white;
+  opacity:.65;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity:.15; transform:scale(.7); }
+  to { opacity:.9; transform:scale(1.5); }
+}
+
+.hidden { display:none !important; }
+
+.container {
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+.glass {
+  background:var(--panel);
+  border:1px solid var(--line);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-radius:24px;
+}
+
+.btn {
+  border:0;
+  border-radius:50px;
+  padding:13px 25px;
+  color:#25112e;
+  font-weight:900;
+  background:linear-gradient(110deg,#ffc1e2,#c8a6ff);
+  box-shadow:0 8px 30px #d88cce35;
+  transition:.25s;
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+.btn.secondary {
+  color:white;
+  background:#ffffff15;
+  border:1px solid var(--line);
+}
+
+.small {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* INTRO */
+
+#intro {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.intro-card {
+  width:min(800px,100%);
+  text-align:center;
+  overflow:hidden;
+  padding:0 0 35px;
+}
+
+.cover-wrap {
+  height:340px;
+  position:relative;
+  overflow:hidden;
+  background:#291738;
+}
+
+.cover-wrap img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.cover-wrap:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 35%,#180e29);
+}
+
+.intro-content {
+  padding:10px 25px;
+  position:relative;
+  margin-top:-35px;
+}
+
+.eyebrow {
+  color:var(--pink);
+  letter-spacing:4px;
+  font-size:12px;
+  direction:ltr;
+}
+
+h1 {
+  font-size:clamp(34px,8vw,65px);
+  margin:5px 0;
+  background:linear-gradient(90deg,#fff,#ffb6df,#cbb0ff);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+
+.intro-content p {
+  color:var(--muted);
+  line-height:2;
+  max-width:550px;
+  margin:10px auto 25px;
+}
+
+/* HEADER */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#130c24d9;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 0;
+  gap:12px;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--pink);
+  direction:ltr;
+}
+
+.nav-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.icon-btn {
+  border:1px solid var(--line);
+  color:white;
+  background:#ffffff10;
+  border-radius:50px;
+  padding:8px 13px;
+}
+
+/* HERO */
+
+.hero {
+  padding:60px 0 35px;
+  text-align:center;
+}
+
+.hero h2 {
+  font-size:clamp(27px,6vw,43px);
+  margin:0 0 10px;
+}
+
+.hero p {
+  color:var(--muted);
+  line-height:2;
+}
+
+/* WORLD CARDS */
+
+.section-title {
+  margin:35px 0 18px;
+  font-size:24px;
+}
+
+.world-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  padding-bottom:55px;
+}
+
+.world {
+  position:relative;
+  min-height:245px;
+  border-radius:22px;
+  overflow:hidden;
+  background:#291738;
+  border:1px solid var(--line);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.world:hover {
+  transform:translateY(-6px);
+  border-color:#ffacd9aa;
+}
+
+.world img {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.world:hover img { transform:scale(1.08); }
+
+.world:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 10%,#11091deF);
+}
+
+.world-info {
+  position:absolute;
+  z-index:2;
+  bottom:15px;
+  right:17px;
+  left:17px;
+}
+
+.world-info h3 {
+  margin:0;
+  font-size:19px;
+}
+
+.world-info p {
+  color:#e4d6eb;
+  font-size:12px;
+  margin:5px 0 0;
+}
+
+/* IMAGE FALLBACK */
+
+.image-fallback {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  text-align:center;
+  padding:15px;
+  color:#ffe0f3;
+  background:linear-gradient(135deg,#39224e,#1c112e);
+  font-size:13px;
+}
+
+.image-fallback strong {
+  color:#ffb4df;
+  direction:ltr;
+  overflow-wrap:anywhere;
+}
+
+img[data-failed="true"] { display:none; }
+
+/* MEMORY */
+
+.memory-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  padding-bottom:55px;
+}
+
+.memory-card {
+  aspect-ratio:3/4;
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  background:#291738;
+  border:1px solid var(--line);
+}
+
+.memory-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.memory-card span {
+  position:absolute;
+  bottom:0;
+  right:0;
+  left:0;
+  padding:15px 5px 10px;
+  text-align:center;
+  background:linear-gradient(transparent,#10091eeF);
+  font-size:12px;
+}
+
+/* MODAL */
+
+#modal {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:#090512df;
+  backdrop-filter:blur(10px);
+}
+
+#modal.active { display:flex; }
+
+.modal-box {
+  width:min(650px,100%);
+  max-height:90svh;
+  overflow:auto;
+  padding:25px;
+  text-align:center;
+  position:relative;
+}
+
+.modal-box h2 { color:var(--pink); }
+
+.modal-box p {
+  line-height:2.1;
+  color:#e5d8eb;
+}
+
+.modal-close {
+  position:absolute;
+  left:15px;
+  top:12px;
+  border:0;
+  background:#ffffff18;
+  color:white;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  font-size:20px;
+}
+
+.modal-image {
+  width:100%;
+  max-height:280px;
+  object-fit:cover;
+  border-radius:17px;
+  margin:12px 0;
+}
+
+/* MUSIC */
+
+.audio-bar {
+  position:fixed;
+  bottom:15px;
+  left:15px;
+  z-index:15;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px;
+  border-radius:50px;
+  background:#1d102cdd;
+  border:1px solid var(--line);
+  box-shadow:0 5px 30px #0005;
+}
+
+.audio-bar button {
+  background:#ffffff14;
+  color:white;
+  border:1px solid var(--line);
+  padding:8px 12px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+#notice {
+  position:fixed;
+  z-index:50;
+  bottom:80px;
+  right:50%;
+  transform:translateX(50%);
+  background:#2c1a3c;
+  border:1px solid var(--line);
+  padding:12px 18px;
+  border-radius:15px;
+  font-size:13px;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+
+#notice.show { display:block; }
+
+#imageReport {
+  margin:20px auto;
+  padding:15px;
+  line-height:2;
+  font-size:13px;
+  color:#e6d8ed;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:35px 10px 100px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:750px) {
+  .world-grid { grid-template-columns:repeat(2,1fr); }
+  .memory-grid { grid-template-columns:repeat(2,1fr); }
+  .cover-wrap { height:270px; }
+}
+
+@media(max-width:420px) {
+  .world { min-height:205px; }
+  .world-info h3 { font-size:16px; }
+  .nav { align-items:flex-start; }
+  .nav-actions { justify-content:flex-end; }
+}
+</style>
+</head>
+
+<body>
+<div class="background-glow"></div>
+<div id="stars"></div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-card glass">
+    <div class="cover-wrap">
+      <img data-asset="cover" alt="عالم إيناس">
+    </div>
+    <div class="intro-content">
+      <div class="eyebrow">A WORLD MADE FOR YOU</div>
+      <h1>INAS</h1>
+      <p>
+        هناك عوالم كثيرة في هذا الكون،
+        لكن هناك عالماً واحداً صُنع ليحمل اسمك.
+        رحلة صغيرة، مليئة بالأسرار والذكريات والمفاجآت.
+      </p>
+      <button class="btn" onclick="enterUniverse()">
+        افتحي بوابة عالمك ✨
+      </button>
+      <p class="small">استعملي الصوت بعد الدخول لتجربة أجمل</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+
+<header>
+  <div class="container nav">
+    <div class="logo">INAS ✦ UNIVERSE</div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="showMemories()">الذكريات</button>
+      <button class="icon-btn" onclick="showImageReport()">فحص الصور</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+    <h2>مرحباً بكِ في عالمك السري</h2>
+    <p>
+      كل بوابة تخفي حكاية، وكل حكاية تخفي مفاجأة.
+      اختاري عالماً وابدئي رحلتك.
+    </p>
+  </section>
+
+  <h2 class="section-title">✦ العوالم السحرية</h2>
+  <section class="world-grid" id="worldGrid"></section>
+
+  <h2 class="section-title" id="memories">♡ معرض الذكريات</h2>
+  <p class="small">أربع صور، وأربع لحظات تستحق أن تبقى.</p>
+
+  <section class="memory-grid">
+    <div class="memory-card">
+      <img data-asset="memory1" alt="الذكرى الأولى">
+      <span>ذكرى جميلة ♡</span>
+    </div>
+    <div class="memory-card">
+      <img data-asset="memory2" alt="الذكرى الثانية">
+      <span>لحظة لا تنسى</span>
+    </div>
+    <div class="memory-card">
+      <img data-asset="memory3" alt="الذكرى الثالثة">
+      <span>من أجمل الحكايات</span>
+    </div>
+    <div class="memory-card">
+      <img data-asset="memory4" alt="الذكرى الرابعة">
+      <span>إلى الأبد ✨</span>
+    </div>
+  </section>
+
+  <section class="glass" style="padding:25px;text-align:center;margin-bottom:40px">
+    <div class="eyebrow">A LITTLE MESSAGE</div>
+    <h2 style="color:var(--pink)">رسالة من قلب هذا الكون</h2>
+    <p style="line-height:2;color:var(--muted)">
+      ربما لا أستطيع أن أهديكِ نجمة من السماء،
+      لكنني أستطيع أن أصنع لكِ عالماً صغيراً
+      تكونين فيه أجمل حكاية.
+    </p>
+    <button class="btn" onclick="playVoice()">استمعي إلى المفاجأة الصوتية ♡</button>
+  </section>
+
+  <section id="imageReport" class="glass hidden"></section>
+
+</main>
+
+<footer>
+  صُنع بكل الحب من أجلكِ يا إيناس ♡
+  <br><br>
+  INAS — THE ENCHANTED UNIVERSE
+</footer>
+</div>
+
+<!-- MODAL -->
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box glass">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="voice" src="voice.m4a" preload="auto"></audio>
+
+<div class="audio-bar">
+  <button onclick="toggleMusic()" id="musicButton">♫ تشغيل الموسيقى</button>
+  <button onclick="playVoice()">♡ التسجيل</button>
+</div>
+
+<div id="notice"></div>
+
+<script>
+/* ===================================
+   1. IMAGE LOADER
+   يجرب الجذر ثم images تلقائياً
+=================================== */
+
+const ASSETS = {
+  cover: ["cover.JPEG", "cover.jpg", "cover.jpeg"],
+  forest: ["forest.JPEG", "forest.jpg", "forest.jpeg"],
+  library: ["library.JPEG", "library.jpg", "library.jpeg"],
+  island: ["island.JPEG", "island.jpg", "island.jpeg"],
+  stars: ["stars.JPEG", "stars.jpg", "stars.jpeg"],
+  castle: ["castle.JPEG", "castle.jpg", "castle.jpeg"],
+  memory1: ["memory1.jpg", "memory1.JPEG", "memory1.jpeg"],
+  memory2: ["memory2.jpg", "memory2.JPEG", "memory2.jpeg"],
+  memory3: ["memory3.jpg", "memory3.JPEG", "memory3.jpeg"],
+  memory4: ["memory4.jpg", "memory4.JPEG", "memory4.jpeg"]
+};
+
+const imageStatus = {};
+const imageElements = new Map();
+
+function assetCandidates(key) {
+  const names = ASSETS[key] || [];
+  const paths = [];
+
+  names.forEach(name => {
+    paths.push(name);
+    paths.push("./" + name);
+    paths.push("images/" + name);
+    paths.push("./images/" + name);
+  });
+
+  return [...new Set(paths)];
+}
+
+function attachImage(img, key) {
+  const candidates = assetCandidates(key);
+  let index = 0;
+
+  imageElements.set(key, (imageElements.get(key) || 0) + 1);
+  img.dataset.failed = "false";
+
+  function tryNext() {
+    if (index >= candidates.length) {
+      img.dataset.failed = "true";
+      imageStatus[key] = false;
+
+      const fallback = document.createElement("div");
+      fallback.className = "image-fallback";
+      fallback.innerHTML =
+        '<span>الصورة غير موجودة أو تعذر تحميلها</span>' +
+        '<strong>' + key + '</strong>' +
+        '<span>راجعي اسم الملف ومكانه في GitHub</span>';
+
+      img.insertAdjacentElement("afterend", fallback);
+      img.dataset.fallbackAdded = "true";
+      return;
+    }
+
+    const path = candidates[index++];
+    img.src = path;
+  }
+
+  img.addEventListener("load", () => {
+    imageStatus[key] = true;
+    const next = img.nextElementSibling;
+    if (next && next.classList.contains("image-fallback")) {
+      next.remove();
+    }
+    img.dataset.failed = "false";
+    img.dataset.loadedPath = img.currentSrc || img.src;
+  });
+
+  img.addEventListener("error", tryNext);
+
+  tryNext();
+}
+
+function loadAllImages() {
+  document.querySelectorAll("img[data-asset]").forEach(img => {
+    if (img.dataset.initialized) return;
+    img.dataset.initialized = "true";
+    attachImage(img, img.dataset.asset);
+  });
+}
+
+/* ===================================
+   2. WORLDS
+=================================== */
+
+const worlds = [
+  {
+    title:"بوابة الأحلام",
+    subtitle:"البداية التي لا تشبه أي بداية",
+    image:"cover",
+    text:"أهلاً بكِ في أول أبواب عالمك. هنا تبدأ الحكاية، وكل خطوة ستقودك إلى مفاجأة جديدة."
+  },
+  {
+    title:"غابة الأمنيات",
+    subtitle:"حيث تتفتح الأمنيات",
+    image:"forest",
+    text:"في هذه الغابة، كل شجرة تحفظ أمنية، وكل نجمة صغيرة تضيء طريقاً جديداً. لا تتوقفي عن الحلم."
+  },
+  {
+    title:"مملكة البلورات",
+    subtitle:"عالم من الضوء والسحر",
+    image:"stars",
+    text:"تقول الأسطورة إن البلورة الأجمل لا تعكس الضوء، بل تعكس الأشياء الجميلة الموجودة داخل القلب."
+  },
+  {
+    title:"مكتبة الأسرار",
+    subtitle:"حكايات لم تُروَ بعد",
+    image:"library",
+    text:"بين هذه الكتب تختبئ رسائل صغيرة وأسرار لطيفة. بعض الحكايات لا تُقرأ بالعين، بل تُفهم بالقلب."
+  },
+  {
+    title:"جزيرة الكنز",
+    subtitle:"رحلة البحث عن المفاجأة",
+    image:"island",
+    text:"اتبعي الخريطة، فقد يكون الكنز الحقيقي ليس صندوقاً من الذهب، بل لحظة جميلة وابتسامة صادقة."
+  },
+  {
+    title:"مدينة النجوم",
+    subtitle:"أمنيات تلمع في السماء",
+    image:"stars",
+    text:"ارفعي عينيك إلى السماء. ربما هناك نجمة اختارت أن تضيء خصيصاً من أجلك."
+  },
+  {
+    title:"قصر القمر",
+    subtitle:"هدوء الليل وجماله",
+    image:"castle",
+    text:"في هذا القصر، يصبح الليل أكثر هدوءاً، وتتحول الأحلام الصغيرة إلى حكايات لا تنتهي."
+  },
+  {
+    title:"حديقة الذكريات",
+    subtitle:"لحظات تستحق البقاء",
+    image:"forest",
+    text:"بعض اللحظات تمر، وبعضها يبقى في القلب. هذه الحديقة صُممت لتحتفظ باللحظات الجميلة."
+  },
+  {
+    title:"متحف اللحظات",
+    subtitle:"صور وحكايات",
+    image:"memory1",
+    text:"كل صورة هنا نافذة إلى لحظة، وكل لحظة تحمل شيئاً لا يمكن للوقت أن يمحوه."
+  },
+  {
+    title:"مسرح المفاجآت",
+    subtitle:"ما زال هناك الكثير",
+    image:"library",
+    text:"لم تنتهِ الحكاية بعد. هناك مفاجآت تنتظر أن تكتشفيها، وهناك صفحات لم تُكتب بعد."
+  },
+  {
+    title:"مملكة الخيال",
+    subtitle:"كل شيء ممكن",
+    image:"island",
+    text:"هنا لا توجد حدود للخيال. يمكنك أن تحلمي بأي شيء، وأن تصنعي من أبسط التفاصيل عالماً جميلاً."
+  },
+  {
+    title:"قلب الكون",
+    subtitle:"أجمل نهاية لبداية جديدة",
+    image:"castle",
+    text:"وصلتِ إلى قلب هذا العالم. تذكري دائماً أن أجمل ما في الكون ليس النجوم، بل الأشخاص الذين يجعلون أيامنا مضيئة."
+  }
+];
+
+function createWorlds() {
+  const grid = document.getElementById("worldGrid");
+
+  worlds.forEach((world, index) => {
+    const card = document.createElement("article");
+    card.className = "world";
+
+    const img = document.createElement("img");
+    img.dataset.asset = world.image;
+    img.alt = world.title;
+
+    const info = document.createElement("div");
+    info.className = "world-info";
+    info.innerHTML =
+      "<h3>" + (index + 1) + ". " + world.title + "</h3>" +
+      "<p>" + world.subtitle + "</p>";
+
+    card.appendChild(img);
+    card.appendChild(info);
+    card.addEventListener("click", () => openWorld(index));
+
+    grid.appendChild(card);
+  });
+
+  loadAllImages();
+}
+
+function openWorld(index) {
+  const world = worlds[index];
+
+  const content = document.getElementById("modalContent");
+  content.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.textContent = world.title;
+
+  const image = document.createElement("img");
+  image.className = "modal-image";
+  image.dataset.asset = world.image;
+  image.alt = world.title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = world.text;
+
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "أغلقي البوابة ♡";
+  button.onclick = closeModal;
+
+  content.append(title, image, paragraph, button);
+
+  document.getElementById("modal").classList.add("active");
+  loadAllImages();
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("active");
+}
+
+function showMemories() {
+  document.getElementById("memories").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* ===================================
+   3. MUSIC AND VOICE
+=================================== */
+
+const music = document.getElementById("music");
+const voice = document.getElementById("voice");
+
+let musicWasPlayingBeforeVoice = false;
+
+async function startMusic() {
+  try {
+    await music.play();
+    document.getElementById("musicButton").textContent =
+      "♫ إيقاف الموسيقى";
+  } catch (error) {
+    notify("اضغطي زر تشغيل الموسيقى للسماح بتشغيلها.");
+  }
+}
+
+function stopMusic() {
+  music.pause();
+  document.getElementById("musicButton").textContent =
+    "♫ تشغيل الموسيقى";
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    startMusic();
+  } else {
+    stopMusic();
+  }
+}
+
+async function playVoice() {
+  try {
+    musicWasPlayingBeforeVoice = !music.paused;
+
+    // إيقاف الموسيقى قبل تشغيل التسجيل
+    music.pause();
+
+    voice.currentTime = 0;
+    await voice.play();
+
+    document.getElementById("musicButton").textContent =
+      "♫ الموسيقى متوقفة أثناء التسجيل";
+
+  } catch (error) {
+    if (musicWasPlayingBeforeVoice) {
+      startMusic();
+    }
+    notify("تعذر تشغيل التسجيل. تأكدي من وجود voice.m4a.");
+  }
+}
+
+voice.addEventListener("ended", () => {
+  // إعادة الموسيقى فقط إذا كانت تعمل قبل التسجيل
+  if (musicWasPlayingBeforeVoice) {
+    startMusic();
+  } else {
+    document.getElementById("musicButton").textContent =
+      "♫ تشغيل الموسيقى";
+  }
+  musicWasPlayingBeforeVoice = false;
+});
+
+voice.addEventListener("error", () => {
+  notify("لم يتم العثور على voice.m4a أو أن الملف غير قابل للتشغيل.");
+});
+
+music.addEventListener("error", () => {
+  notify("لم يتم العثور على music.mp3 أو أن الملف غير قابل للتشغيل.");
+});
+
+/* ===================================
+   4. ENTER
+=================================== */
+
+function enterUniverse() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+
+  createWorlds();
+  loadAllImages();
+
+  startMusic();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ===================================
+   5. IMAGE DIAGNOSTICS
+=================================== */
+
+function showImageReport() {
+  const report = document.getElementById("imageReport");
+  report.classList.remove("hidden");
+
+  const keys = Object.keys(ASSETS);
+  let html = "<h3>تقرير فحص الصور</h3>";
+
+  keys.forEach(key => {
+    const ok = imageStatus[key] === true;
+    html +=
+      "<div>" +
+      (ok ? "✓" : "✕") +
+      " — <strong>" + key + "</strong> : " +
+      (ok ? "تم تحميل الصورة" : "لم يتم تحميل الصورة بعد أو الملف غير موجود") +
+      "</div>";
+  });
+
+  html +=
+    "<p>إذا ظهرت علامة ✕، تحققي من اسم الملف وامتداده ومكانه. " +
+    "الأسماء حساسة لحالة الأحرف في GitHub Pages.</p>";
+
+  report.innerHTML = html;
+  report.scrollIntoView({behavior:"smooth"});
+}
+
+/* ===================================
+   6. NOTIFICATIONS
+=================================== */
+
+let noticeTimer;
+
+function notify(message) {
+  const box = document.getElementById("notice");
+  box.textContent = message;
+  box.classList.add("show");
+
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => {
+    box.classList.remove("show");
+  }, 3500);
+}
+
+/* ===================================
+   7. STARS
+=================================== */
+
+function createStars() {
+  const area = document.getElementById("stars");
+
+  for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    area.appendChild(star);
+  }
+}
+
+/* ===================================
+   8. INITIALIZATION
+=================================== */
+
+createStars();
+loadAllImages();
+
+</script>
+</body>
+</html>
